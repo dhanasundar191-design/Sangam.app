@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>சங்க இலக்கியம்</title>
+<style>
+body{font-family:sans-serif;background:#fff8e7;margin:0;padding:16px}
+h1{text-align:center;color:#7b2d00}
+input{width:100%;padding:12px;font-size:18px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}
+button{width:100%;padding:14px;margin:8px 0;font-size:18px;border:0;border-radius:10px;background:#7b2d00;color:white}
+.opt{background:white;color:#333;border:1px solid #7b2d00;text-align:left}
+.card{background:white;padding:16px;border-radius:12px;margin-top:16px;line-height:1.8;white-space:pre-line}
+</style>
+</head>
+<body>
+<h1>சங்க இலக்கியம், சார்</h1>
+<input id="q" placeholder="தேடவும்: கபிலர், பரணர், முல்லை">
+<div id="list"></div>
+<div class="card" id="view">பாடம் தேர்ந்தெடுக்கவும், சார்.</div>
+
+<h1>Quiz, சார்</h1>
+<div class="card" id="quiz"></div>
+<button onclick="startQuiz()">Quiz தொடங்கவும், சார்</button>
+
+<script>
+const data=[
+{t:"1. முல்லைப்பாட்டு",c:"ஆசிரியர்: நப்பூதனார்\nஅடிகள்: 103\nகருத்து: தலைவி ஆற்றியிருத்தல்"},
+{t:"2. ஐங்குறுநூறு",c:"மொத்தம்: 500\nகுறிஞ்சி: கபிலர்\nமுல்லை: பேயனார்"},
+{t:"3. கபிலர் - குறிஞ்சி",c:"நிலம்: மலை\nதெய்வம்: முருகன்\nஉரிப்பொருள்: புணர்தல்"},
+{t:"4. குறிஞ்சிப் பத்துகள்",c:"அன்னாய் வாழி, அம்ம வாழி, வெறி, கேழல், குரக்கு, கிள்ளை, மஞ்ஞை"},
+{t:"5. பரணர் - குறுந்தொகை",c:"19, 24, 36, 128, 399"}
+];
+function show(){
+ let q=document.getElementById('q').value,html='';
+ data.forEach((d,i)=>{if(d.t.includes(q)||d.c.includes(q))html+=`<button onclick="openLesson(${i})">${d.t}</button>`});
+ document.getElementById('list').innerHTML=html;
+}
+function openLesson(i){document.getElementById('view').innerText=data[i].t+"\n\n"+data[i].c}
+document.getElementById('q').oninput=show;show();
+
+const quiz=[
+{q:"முல்லைப்பாட்டு ஆசிரியர் யார்?",o:["கபிலர்","நப்பூதனார்","பரணர்","பேயனார்"],a:1},
+{q:"முல்லைப்பாட்டு எத்தனை அடிகள்?",o:["103","500","401","100"],a:0},
+{q:"ஐங்குறுநூறு மொத்தப் பாடல்கள்?",o:["100","401","500","103"],a:2},
+{q:"குறிஞ்சி 100 பாடியவர் யார்?",o:["பரணர்","அம்மூவனார்","கபிலர்","ஓரம்போகியார்"],a:2},
+{q:"குறிஞ்சித் தெய்வம் யார்?",o:["முருகன்","இந்திரன்","வருணன்","திருமால்"],a:0},
+{q:"கேழல் என்றால் என்ன?",o:["கிளி","மயில்","குரங்கு","காட்டுப் பன்றி"],a:3},
+{q:"மஞ்ஞை என்றால் என்ன?",o:["மயில்","கிளி","நாரை","குரங்கு"],a:0},
+{q:"குறுந்தொகை 24 எந்தத் திணை?",o:["குறிஞ்சி","முல்லை","நெய்தல்","மருதம்"],a:1},
+{q:"குறுந்தொகை 128-இல் வரும் நகரம்?",o:["மதுரை","தொண்டி","புகார்","காஞ்சி"],a:1},
+{q:"பாசி போன்ற பசலை எந்தப் பாடல்?",o:["19","24","128","399"],a:3}
+];
+let n=0,score=0;
+function startQuiz(){n=0;score=0;showQ()}
+function showQ(){
+ if(n>=quiz.length){
+  document.getElementById('quiz').innerText="Quiz முடிந்தது, சார்.\nமதிப்பெண்: "+score+" / "+quiz.length;
+  return;
+ }
+ let x=quiz[n],html=(n+1)+". "+x.q+"\n\n";
+ x.o.forEach((o,i)=>{html+=`<button class="opt" onclick="ans(${i})">${o}</button>`});
+ document.getElementById('quiz').innerHTML=html;
+}
+function ans(i){
+ if(i===quiz[n].a){score++;alert("சரி, சார்");}
+ else{alert("தவறு, சார். சரியான விடை: "+quiz[n].o[quiz[n].a]);}
+ n++;showQ();
+}
+</script>
+</body>
+</html>
+
